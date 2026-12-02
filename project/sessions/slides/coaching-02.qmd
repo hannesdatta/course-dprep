@@ -1,0 +1,147 @@
+---
+title: "Data Prep. Programming Skills"
+subtitle: "TikTok Team Project"
+institute: "Second coaching session February 15, 2027"
+---
+
+## Agenda
+
+```{=latex}
+\begin{canvas}
+  \bul{102}{143}{246}{51.6}{Points of interest from last time}
+  \bul{102}{143}{294}{51.6}{Individual deliverable (due Feb 19th)}
+  \bul{102}{143}{342}{51.6}{Coaching session per group}
+  \slot{146}{435}{Team \_\_}{\_\_:\_\_}  \slot{312}{435}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{435}{Team \_\_}{\_\_:\_\_}  \slot{694}{435}{Team \_\_}{\_\_:\_\_}
+  \txt{146}{554}{40.9}{Break}
+  \slot{146}{635}{Team \_\_}{\_\_:\_\_}  \slot{312}{635}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{635}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```
+
+## Tiktok Project Schedule
+
+```{=latex}
+\begin{canvas}\schedule{15-02}\end{canvas}
+```
+
+## Purpose of the project
+
+```{=latex}
+\begin{canvas}
+  \btxt{66}{230}{48}{Skillset}
+  \bul{98}{130}{284}{48}{Import \& clean data}
+  \bul{98}{130}{339}{48}{Analyze data}
+  \bul{98}{130}{393}{48}{Version control}
+  \bul{98}{130}{447}{48}{Digital Team}
+\end{canvas}
+```
+
+## Your future job
+
+```{=latex}
+\begin{canvas}
+  \shot{vacancy.png}{66}{199}{920}{600}
+  \shot{vacancy-tasks.png}{533}{350}{1290}{730}
+  \fill[navy] (594,503) rectangle (702,508);
+  \fill[navy] (788,529) rectangle (885,534);
+  \fill[navy] (594,561) rectangle (689,566);
+  \fill[navy] (799,705) rectangle (1043,711);
+\end{canvas}
+```
+
+## Your thesis
+
+```{=latex}
+\begin{canvas}\thesisdiagram\end{canvas}
+```
+
+## Use of AI
+
+```{=latex}
+\begin{canvas}
+  \begin{scope}[every node/.append style={text=black}]
+    \lines{66}{221}{29}{33}{
+      {\bfseries Weeks 2-3: AI-assisted idea generation and structuring (Level 3 on AI Index Tilburg},
+      {\bfseries University)}}
+    \lines{66}{281}{31}{33}{
+      {You are allowed to use generative AI tools to develop or refine initial ideas, materials,},
+      {paraphrasing, structures, or outlines. This includes generating code, e.g., for R.},
+      {Failing to declare AI use, or using AI beyond what is allowed in the syllabus, may be considered},
+      {fraud and will be reported to the Examination Board.}}
+    \lines{66}{438}{29}{33}{
+      {\bfseries Weeks 4-6: AI task completion, human evaluation (Level 4 on AI Index Tilburg},
+      {\bfseries University)}}
+    \lines{66}{498}{31}{33}{
+      {You are allowed to use the generative AI tool to complete certain elements of the task (e.g.,},
+      {literature search, data analyses, audio transcription), and you are responsible for critically},
+      {evaluating its output to meet the assessment requirements.}}
+    \btxt{66}{655}{33}{Provided AI Tools:}
+    \bul{88}{116}{686}{33}{Github Copilot (free for GitHub Education),}
+    \bul{88}{116}{717}{33}{Tilburg.ai (Premium Chatgpt, Claude, Mistral all Free for students)}
+  \end{scope}
+\end{canvas}
+```
+
+## Understanding Git
+
+```{=latex}
+\begin{canvas}
+  \begin{scope}
+    \clip (47,170) rectangle (439,793);
+    \img{git-vscode.png}{48}{171}{1134}{795}
+  \end{scope}
+  \numdisc{660}{270}{1}
+  \txt{731}{259}{44}{Git add .}
+  \node[text=slate,font=\fpx{44}] at (730,300) {Choose which files};
+  \numdisc{660}{406}{2}
+  \txt{731}{395}{44}{Git commit -m “this is a message”}
+  \node[text=slate,font=\fpx{44}] at (728,433) {Create a new version};
+  \numdisc{660}{523}{3}
+  \txt{731}{535}{44}{Git push}
+  \node[text=slate,font=\fpx{44}] at (728,577) {Update online};
+\end{canvas}
+```
+
+## Individual deliverable
+
+```{=latex}
+\begin{canvas}
+  \numdisc{107}{249}{1}
+  \lines{178}{240}{51}{42.5}{
+    {You will get one individual issue assigned to you in your forked},
+    {repository.}}
+  \numdisc{107}{408}{2}
+  \lines{178}{406}{52}{42.5}{
+    {Create your own branch, work on your project \textbf{in} this branch (git},
+    {checkout), you push your updates to this branch \& you create a pull},
+    {request to the main branch (leave it open, do not merge!)}}
+  \numdisc{107}{615}{3}
+  \lines{178}{613}{52}{42.5}{
+    {Canvas Deliverable: Upload the link to your GitHub account which you},
+    {used to interact with the forked GitHub Repository (e.g. \underline{https://}},
+    {\underline{github.com/JeroenSwolfs})}}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \btxt{66}{121}{72.8}{Any general questions about}
+  \btxt{66}{188}{72.8}{the project?}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \darktitle{Breakout rooms}{155}
+  \slot{66}{253}{Team \_\_}{\_\_:\_\_}  \slot{271}{253}{Team \_\_}{\_\_:\_\_}
+  \slot{505}{253}{Team \_\_}{\_\_:\_\_} \slot{728}{253}{Team \_\_}{\_\_:\_\_}
+  \txt{66}{413}{40.9}{Break}
+  \slot{66}{534}{Team \_\_}{\_\_:\_\_}  \slot{271}{534}{Team \_\_}{\_\_:\_\_}
+  \slot{505}{534}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```

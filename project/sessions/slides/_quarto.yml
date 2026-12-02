@@ -1,0 +1,14 @@
+project:
+  type: default
+
+# Shared settings for every coaching deck in this folder.
+# The look (photo header band, navy colours, layout) lives in tiktok-style.tex.
+format:
+  beamer:
+    aspectratio: 169
+    pdf-engine: lualatex
+    mainfont: Century Gothic
+    sansfont: Century Gothic
+    section-titles: false
+    include-in-header: tiktok-style.tex
+    latex-auto-install: false

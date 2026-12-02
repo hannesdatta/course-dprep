@@ -1,0 +1,162 @@
+% ---------------------------------------------------------------------------
+% tiktok-style.tex -- recreates the Canva look of the TikTok coaching slides
+% on top of Quarto's beamer output (included via include-in-header).
+%
+% Layout works in "design pixels": the slide is 1456 x 819 px with the origin
+% at the top-left, exactly like the original Canva canvas, so positions can be
+% copied from the old slides.
+%
+%   Frames with a title (## Title)  -> light slide: photo band + white body
+%   Frames without a title (---)    -> dark slide: full photo under navy
+%
+% Building blocks (use inside \begin{canvas} ... \end{canvas}):
+%   \txt{x}{y}{size}{text}        regular text, baseline at y
+%   \btxt{x}{y}{size}{text}       bold text
+%   \lines{x}{y}{pitch}{size}{{line 1},{line 2},...}
+%   \bul{bullet x}{text x}{y}{size}{text}
+%   \slot{x}{y}{Team 7}{13:10}    team + time, as in the agenda / breakout
+%   \img{file}{x0}{y0}{x1}{y1}    image stretched to that box
+%   \shot{file}{x0}{y0}{x1}{y1}   image with the soft Canva drop shadow
+%   \numdisc{cx}{cy}{n}           filled navy disc with white number
+%   \ringnum{cx}{cy}{n}           open ring with a number inside
+%   \ring{cx}{cy}{scale}          open ring (scale 1 = 104 px across)
+%   \folder{x}{y}                 folder icon (top-left corner)
+%   \fpx{size} / \fpxb{size}      regular / bold font at a Canva pixel size
+%   \darktitle{y}{text}           large white title on a dark slide
+%   \schedule{week}               project schedule, highlighting that week
+% ---------------------------------------------------------------------------
+\usepackage{tikz}
+\input{shapes.tex}
+
+\definecolor{navy}{HTML}{003061}
+\colorlet{slate}{navy!50}
+
+\setbeamercolor{normal text}{fg=navy}
+\setbeamercolor{structure}{fg=navy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+
+% 1 design pixel = 16cm / 1456
+\newlength{\px}
+\setlength{\px}{0.010989cm}
+% Sizes are the original Canva sizes; Century Gothic runs wider than the Canva
+% fonts, so regular text is scaled to 82% and bold to 88% to keep line widths.
+\newcommand{\fpx}[1]{\fontsize{\dimexpr #1\px*82/100\relax}{\dimexpr #1\px\relax}\selectfont}
+\newcommand{\fpxb}[1]{\bfseries\fontsize{\dimexpr #1\px*88/100\relax}{\dimexpr #1\px\relax}\selectfont}
+
+\makeatletter
+\newcommand{\tiktok@isdark}{\ifx\beamer@frametitle\@empty}
+
+% ---- page background ------------------------------------------------------
+\newcommand{\tiktok@background}{%
+  \begin{tikzpicture}[x=\px,y=-\px]
+    \useasboundingbox (0,0) rectangle (1456,819);
+    \node[anchor=north west,inner sep=0pt] at (0,-36.4)
+      {\includegraphics[width=1456\px]{images/background.jpg}};
+    \fill[navy,opacity=0.75] (0,0) rectangle (1456,819);
+    \tiktok@isdark\else
+      \fill[white] (0,153) rectangle (1456,819);
+      \shade[top color=black!16,bottom color=white] (0,153) rectangle (1456,184);
+      \node[anchor=base west,inner sep=0pt,text=white,font=\fpxb{72.8}]
+        at (66,99) {\insertframetitle};
+    \fi
+  \end{tikzpicture}}
+\setbeamertemplate{background}{\tiktok@background}
+\setbeamertemplate{frametitle}{}
+
+% ---- canvas: absolute positioning in design pixels -------------------------
+\newenvironment{canvas}{%
+  \tiktok@isdark\def\tiktok@ink{white}\else\def\tiktok@ink{navy}\fi
+  \begin{tikzpicture}[remember picture,overlay,x=\px,y=-\px,
+      shift={(current page.north west)},
+      every node/.style={inner sep=0pt,anchor=base west,text=\tiktok@ink}]}
+  {\end{tikzpicture}}
+\makeatother
+
+\newcommand{\txt}[4]{\node[font=\fpx{#3}] at (#1,#2) {#4};}
+\newcommand{\btxt}[4]{\node[font=\fpxb{#3}] at (#1,#2) {#4};}
+\newcommand{\lines}[5]{%
+  \foreach \l [count=\i from 0] in {#5}{\node[font=\fpx{#4}] at (#1,{#2+\i*#3}) {\l};}}
+\newcommand{\bul}[5]{%
+  \node[font=\fpx{#4}] at (#1,#3) {\textbullet};
+  \node[font=\fpx{#4}] at (#2,#3) {#5};}
+\newcommand{\slot}[4]{%
+  \node[font=\fpxb{40.9}] at (#1,#2) {#3};
+  \node[font=\fpx{40.9}] at (#1,#2+37) {#4};}
+\newcommand{\img}[5]{%
+  \node[anchor=north west] at (#2,#3)
+    {\includegraphics[width=\dimexpr\numexpr#4-#2\relax\px\relax,
+                      height=\dimexpr\numexpr#5-#3\relax\px\relax]{images/#1}};}
+% Canva's drop shadow extends ~28 px beyond the image on every side.
+\newcommand{\shot}[5]{%
+  \node[anchor=north west] at ({#2-28},{#3-25})
+    {\includegraphics[width=\dimexpr\numexpr#4-#2+56\relax\px\relax,
+                      height=\dimexpr\numexpr#5-#3+56\relax\px\relax]{images/shadow.png}};
+  \img{#1}{#2}{#3}{#4}{#5}}
+\newcommand{\numdisc}[3]{%
+  \fill[navy] (#1,#2) circle (40);
+  \node[anchor=center,text=white,font=\fpx{66}] at (#1,#2) {#3};}
+\newcommand{\ring}[3]{\draw[navy,line width=#3*13.5\px] (#1,#2) circle ({#3*45.25});}
+\newcommand{\ringnum}[3]{%
+  \ring{#1}{#2}{1}
+  \node[anchor=center,text=navy,font=\fpx{66.7}] at (#1,#2) {#3};}
+\newcommand{\folder}[2]{\begin{scope}[shift={(#1,#2)}]\foldershape\end{scope}}
+\newcommand{\darktitle}[2]{\node[text=white,font=\fpxb{72.8}] at (66,#2) {#1};}
+
+% ---- project schedule (calendar) --------------------------------------------
+% Calendar weeks shown, top to bottom (first row starts Monday 01-02-2027).
+\newcommand{\scheduleweeks}{5,6,7,8,9,10}
+% row / day (1 = Monday) / c = coaching, d = deliverable / label
+\newcommand{\scheduleevents}{%
+  1/1/c/01-02,
+  2/5/d/12-02,
+  3/1/c/15-02, 3/5/d/19-02,
+  4/1/c/22-02, 4/5/d/26-02,
+  5/1/c/01-03, 5/5/d/05-03,
+  6/1/c/08-03}
+\definecolor{coachgreen}{HTML}{82CD8B}
+\definecolor{delblue}{HTML}{89BFF6}
+% \schedule{15-02} draws the calendar and frames that date (empty: no frame).
+\newcommand{\schedule}[1]{%
+  \def\schedcurrent{#1}%
+  \def\cw{128}\def\ch{86}\def\gx{146}\def\gy{256}% cell size, grid origin
+  % coloured cells
+  \foreach \r/\d/\kind/\lab in \scheduleevents {%
+    \if c\kind\def\fillc{coachgreen}\else\def\fillc{delblue}\fi
+    \fill[\fillc] ({\gx+(\d-1)*\cw},{\gy+(\r-1)*\ch}) rectangle ++(\cw,\ch);
+    \node[anchor=center,font=\fpxb{36}] at ({\gx+(\d-0.5)*\cw},{\gy+(\r-0.5)*\ch}) {\lab};}
+  % grid
+  \foreach \i in {0,...,6}
+    {\draw[navy,line width=4\px] (66,{\gy+\i*\ch}) -- ({\gx+7*\cw},{\gy+\i*\ch});}
+  \draw[navy,line width=4\px] (66,\gy) -- (66,{\gy+6*\ch});
+  \foreach \i in {0,...,7}
+    {\draw[navy,line width=4\px] ({\gx+\i*\cw},\gy) -- ({\gx+\i*\cw},{\gy+6*\ch});}
+  % headers and week numbers
+  \node[anchor=center,font=\fpxb{36}] at (106,{\gy-30}) {Wk};
+  \foreach \day [count=\i] in {M,T,W,T,F,S,S}
+    {\node[anchor=center,font=\fpxb{36}] at ({\gx+(\i-0.5)*\cw},{\gy-30}) {\day};}
+  \foreach \wk [count=\r] in \scheduleweeks
+    {\node[anchor=center,font=\fpxb{36}] at (106,{\gy+(\r-0.5)*\ch}) {\wk};}
+  % frame around the current session
+  \foreach \r/\d/\kind/\lab in \scheduleevents {%
+    \edef\schedthis{\lab}%
+    \ifx\schedthis\schedcurrent
+      \draw[navy,line width=10\px] ({\gx+(\d-1)*\cw},{\gy+(\r-1)*\ch}) rectangle ++(\cw,\ch);
+    \fi}
+  % legend
+  \fill[coachgreen] (1090,256) rectangle (1390,318);
+  \draw[navy,line width=4\px] (1090,256) rectangle (1390,318);
+  \node[anchor=center,font=\fpxb{32}] at (1240,287) {Coaching session};
+  \fill[delblue] (1090,338) rectangle (1390,400);
+  \draw[navy,line width=4\px] (1090,338) rectangle (1390,400);
+  \node[anchor=center,font=\fpxb{32}] at (1240,369) {Deliverable};
+  \node[font=\fpx{32}] at (1090,452) {Deliverables due 17:00};}
+
+% ---- title page: dark, big bold title + subtitle, date line ----------------
+\setbeamertemplate{title page}{%
+  \begin{canvas}
+    \btxt{66}{121}{72.8}{\inserttitle}
+    \btxt{66}{188}{72.8}{\insertsubtitle}
+    \txt{66}{241}{38.7}{\insertinstitute}
+  \end{canvas}}

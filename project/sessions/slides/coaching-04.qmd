@@ -1,0 +1,73 @@
+---
+title: "Data Prep. Programming Skills"
+subtitle: "TikTok Team Project"
+institute: "Fourth coaching session March 1, 2027"
+---
+
+## Agenda
+
+```{=latex}
+\begin{canvas}
+  \bul{102}{143}{294}{51.6}{Last Team deliverable (due Mar 5)}
+  \bul{102}{143}{342}{51.6}{Coaching session per group}
+  \slot{146}{435}{Team \_\_}{\_\_:\_\_}  \slot{312}{435}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{435}{Team \_\_}{\_\_:\_\_}  \slot{694}{435}{Team \_\_}{\_\_:\_\_}
+  \txt{146}{554}{40.9}{Break}
+  \slot{146}{635}{Team \_\_}{\_\_:\_\_}  \slot{312}{635}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{635}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \darktitle{VSCode Extension}{155}
+  \shot{vscode-tilly.png}{66}{205}{855}{629}
+  \shot{api-portal.png}{474}{337}{1370}{761}
+  \txt{922}{306}{48.5}{api-portal.tilburg.ai}
+\end{canvas}
+```
+
+## Tiktok Project Schedule
+
+```{=latex}
+\begin{canvas}\schedule{01-03}\end{canvas}
+```
+
+## Deliverable 4
+
+```{=latex}
+\begin{canvas}
+  \numdisc{117.5}{221.5}{1}
+  \txt{178}{235}{40.2}{Close all your previous issues.}
+  \txt{88}{314}{40.2}{New issues will be created.}
+  \numdisc{117.5}{390.5}{2}
+  \lines{178}{404}{50}{40.2}{{Complete the new issues},{Do not forget to}}
+  \bul{207}{238}{504}{40.2}{Assign the issues}
+  \bul{207}{238}{554}{40.2}{Write a short report/message}
+  \bul{207}{238}{604}{40.2}{Close the issue}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \btxt{66}{121}{72.8}{Any general questions about}
+  \btxt{66}{188}{72.8}{the project?}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \darktitle{Teach coaching}{155}
+  \slot{66}{293}{Team \_\_}{\_\_:\_\_}  \slot{232}{293}{Team \_\_}{\_\_:\_\_}
+  \slot{436}{293}{Team \_\_}{\_\_:\_\_} \slot{614}{293}{Team \_\_}{\_\_:\_\_}
+  \txt{66}{413}{40.9}{Break}
+  \slot{66}{494}{Team \_\_}{\_\_:\_\_}  \slot{232}{494}{Team \_\_}{\_\_:\_\_}
+  \slot{436}{494}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```

@@ -1,0 +1,97 @@
+---
+title: "Data Prep. Programming Skills"
+subtitle: "TikTok Team Project"
+institute: "Third coaching session February 22, 2027"
+---
+
+## Agenda
+
+```{=latex}
+\begin{canvas}
+  \bul{102}{143}{246}{51.6}{Points of interest from last time}
+  \bul{102}{143}{294}{51.6}{Individual + Team deliverable (due Feb 26)}
+  \bul{102}{143}{342}{51.6}{Coaching session per group}
+  \slot{146}{435}{Team \_\_}{\_\_:\_\_}  \slot{312}{435}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{435}{Team \_\_}{\_\_:\_\_}  \slot{694}{435}{Team \_\_}{\_\_:\_\_}
+  \txt{146}{554}{40.9}{Break}
+  \slot{146}{635}{Team \_\_}{\_\_:\_\_}  \slot{312}{635}{Team \_\_}{\_\_:\_\_}
+  \slot{516}{635}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```
+
+## Tiktok Project Schedule
+
+```{=latex}
+\begin{canvas}\schedule{22-02}\end{canvas}
+```
+
+## Pathing, Pathing & Pathing
+
+```{=latex}
+\begin{canvas}
+  \btxt{66}{225}{42.5}{It maters from which point you run your code}
+  \folder{69}{263}  \btxt{133}{293}{42.5}{data}
+  \folder{138}{320} \btxt{202}{348}{42.5}{raw}
+  \folder{72}{377}  \btxt{135}{406}{42.5}{src}
+                    \btxt{133}{474}{42.5}{Makefile}
+  \folder{133}{509} \btxt{196}{538}{42.5}{my\_feature}
+                    \btxt{196}{592}{42.5}{summary.R}
+  \txt{712}{329}{42.5}{read.csv(“data/raw/file.csv”)}
+  \txt{712}{479}{42.5}{read.csv(“../data/raw/file.csv”)}
+  \txt{712}{532}{42.5}{read.csv(“../../data/raw/file.csv”)}
+  \txt{712}{631}{42.5}{library(here)}
+  \txt{712}{684}{42.5}{read.csv(here("data", "raw", "file.csv"))}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \darktitle{Rubric on canvas}{155}
+  \img{rubric-d3.png}{66}{190}{993}{762}
+\end{canvas}
+```
+
+## Deliverable 3
+
+```{=latex}
+\begin{canvas}
+  \numdisc{107}{249}{1}
+  \lines{178}{237}{53}{42.5}{
+    {Talk to your team, assign \textbf{one} reviewer to your pull request. So in the},
+    {end everyone \textbf{has} one reviewer and \textbf{is} a reviewer for one PR.}}
+  \numdisc{107}{408}{2}
+  \lines{178}{403}{52}{40.9}{
+    {Start reviewing the PR you are assigned to. Read the message, check the},
+    {code, provide actional feedback, checkout the branch, improve the branch},
+    {with recent tutorial techniques, confirm the makefile runs, push \& commit}}
+  \numdisc{107}{615}{3}
+  \lines{178}{611}{53}{42.5}{
+    {Hold a team meeting, jointly merge PR’s one by one to main, solve},
+    {conflicts.}}
+  \txt{178}{770}{42.5}{No canvas submission necessary}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \btxt{66}{121}{72.8}{Any general questions about}
+  \btxt{66}{188}{72.8}{the project?}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \darktitle{Teach coaching}{155}
+  \slot{66}{253}{Team \_\_}{\_\_:\_\_}  \slot{271}{253}{Team \_\_}{\_\_:\_\_}
+  \slot{505}{253}{Team \_\_}{\_\_:\_\_} \slot{728}{253}{Team \_\_}{\_\_:\_\_}
+  \txt{66}{413}{40.9}{Break}
+  \slot{66}{534}{Team \_\_}{\_\_:\_\_}  \slot{271}{534}{Team \_\_}{\_\_:\_\_}
+  \slot{505}{534}{Team \_\_}{\_\_:\_\_}
+\end{canvas}
+```

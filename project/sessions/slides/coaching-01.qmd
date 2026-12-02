@@ -1,0 +1,84 @@
+---
+title: "Data Prep. Programming Skills"
+subtitle: "TikTok Team Project"
+institute: "First coaching session February 1, 2027"
+---
+
+## Agenda
+
+```{=latex}
+\begin{canvas}
+  \bul{105}{155}{260}{55}{Introduction TikTok Project}
+  \bul{105}{155}{335}{55}{Project Schedule}
+  \bul{105}{155}{410}{55}{Refresher}
+  \bul{105}{155}{485}{55}{Group creation}
+  \bul{105}{155}{560}{55}{Start of the project}
+\end{canvas}
+```
+
+## Introduction TikTok Project
+
+```{=latex}
+\begin{canvas}
+  \bul{105}{155}{260}{55}{Goal + Data}
+  \bul{105}{155}{335}{55}{40\% of your grade}
+  \bul{105}{155}{410}{55}{Half group, half individual}
+  \bul{105}{155}{485}{55}{Alignment with exam}
+  \bul{105}{155}{560}{55}{4 Deliverables}
+  \txt{157}{619}{45}{- first two are for uploading your GitHub links on canvas}
+\end{canvas}
+```
+
+## Project Schedule
+
+```{=latex}
+\begin{canvas}\schedule{01-02}\end{canvas}
+```
+
+## Refresher
+
+```{=latex}
+\begin{canvas}
+  \bul{105}{155}{260}{55}{How to fork}
+  \bul{105}{155}{335}{55}{How to enable issues}
+  \bul{105}{155}{410}{55}{How to invite collaborators}
+  \bul{105}{155}{485}{55}{How to interact with issues}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \btxt{74}{430}{70}{Lets create some groups!}
+  \txt{74}{500}{45}{3/4 people per group}
+\end{canvas}
+```
+
+## Getting started
+
+```{=latex}
+\begin{canvas}
+  \numdisc{80}{237}{1}
+  \lines{151}{227}{52}{44}{
+    {One team member \textbf{forks} the repository},
+    {https://github.com/course-dprep/Project-TikTok-Spring-2027}}
+  \numdisc{80}{373}{2}
+  \lines{151}{363}{51}{44}{
+    {Enable issues on GitHub (settings, scroll down, Check issues for all users)},
+    {Invite collaborators on GitHub (settings, collaborators, add people)}}
+  \numdisc{80}{489}{3}
+  \txt{151}{501}{44}{Every member clones the \textbf{forked} repository to their local workspace}
+  \txt{40}{606}{44}{Issues will be created by the teacher}
+  \numdisc{80}{683}{4}
+  \txt{151}{696}{44}{\textbf{Explore}, \textbf{label} and \textbf{assign} the issues}
+\end{canvas}
+```
+
+---
+
+```{=latex}
+\begin{canvas}
+  \btxt{74}{430}{70}{Lets work on the project!}
+\end{canvas}
+```

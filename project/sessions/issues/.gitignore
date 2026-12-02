@@ -1,0 +1,3 @@
+# GitHub token for the issue populator - never commit
+.env
+__pycache__/
