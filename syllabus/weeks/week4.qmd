@@ -32,3 +32,26 @@ __Optional practice__
 - [DataCamp Introduction to Tidyverse](https://datacamp.com/courses/introduction-to-the-tidyverse/data-wrangling-1?ex=1) (chapter 1 and 3)
 - [DataCamp Cleaning Data in R](https://datacamp.com/courses/cleaning-data-in-r) (chapter 1 and 2)
 - [DataCamp Joining Data with dplyr](https://datacamp.com/courses/joining-data-with-dplyr/joining-tables-1) (chapter 1 and 2)
+
+### Exercise on stable join keys
+
+Download the two three-row [bicycle parking CSVs](https://spreadsheettoapp.ai/case-studies/toronto-bike-parking-status#try-a-join-key)
+to your working directory. They are excerpts from two exports of the same City of
+Toronto [bicycle parking dataset](https://open.toronto.ca/dataset/street-furniture-bicycle-parking/). Each file has unique `row_id` and `asset_id` values. Which key
+matches the same assets across exports?
+
+```r
+before <- read.csv("join-exercise-nov-28.csv", colClasses = "character")
+after <- read.csv("join-exercise-dec-04.csv", colClasses = "character")
+
+by_row <- dplyr::inner_join(before, after, by = "row_id", relationship = "one-to-one")
+by_asset <- dplyr::inner_join(before, after, by = "asset_id", relationship = "one-to-one")
+
+by_row[c("asset_id.x", "asset_id.y")]
+by_asset["asset_id"]
+```
+
+The row-ID join returns one pair, linking `BP-15513` to `BP-11699`. The asset-ID
+join returns three pairs with the same asset on each side. Both joins satisfy the
+one-to-one cardinality check. Check what the key represents as well as whether
+it is unique in each file.
